@@ -31,30 +31,36 @@ locals {
     "performance" = { color = "fbca04", description = "Runs the route profile workflow on a PR" }
   }
 
+  # secret_scanning is on for public repositories only. GitHub offers it to a
+  # private one only with a paid security licence, and the plan fails without it.
   repositories = {
     kadupul = {
       description     = "Network monitoring and graphing."
       topics          = ["monitoring", "network-monitoring", "snmp", "rrdtool", "graphing", "php"]
       labels          = merge(local.common_labels, local.app_labels)
       has_discussions = true
+      secret_scanning = true
     }
     website = {
       description     = "Documentation site for Kadupul"
       topics          = ["documentation", "astro", "static-site"]
       labels          = local.common_labels
       has_discussions = false
+      secret_scanning = false
     }
     template = {
       description     = "Starting point for a new repository: versioning, releases, Dependabot"
       topics          = ["template"]
       labels          = local.common_labels
       has_discussions = false
+      secret_scanning = true
     }
     terraform = {
       description     = "This organisation, as code"
       topics          = ["terraform", "infrastructure-as-code"]
       labels          = local.common_labels
       has_discussions = false
+      secret_scanning = true
     }
   }
 
