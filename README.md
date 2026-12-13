@@ -20,6 +20,10 @@ pinned in `.mise.toml`; use `mise exec -- terraform ...`.
 - Issue labels, defined once and applied to every managed repository.
 - A ruleset on each default branch: linear history, signed commits, no force
   push, no deletion, and resolved review threads.
+- A ruleset on release tags (`v*`, the pattern the release workflows trigger
+  on): once pushed, a tag cannot be moved or deleted, by anyone. To remove a
+  tag pushed by mistake, set the ruleset's `enforcement` to `disabled`, apply,
+  delete the tag, then restore it.
 - Dependabot alerts.
 
 ## What it does not manage
