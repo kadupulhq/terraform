@@ -25,6 +25,25 @@ resource "github_repository" "this" {
   # Every commit carries a DCO sign-off, including ones made in the web editor.
   web_commit_signoff_required = true
 
+  # Scan pushes and history for credentials, block a push that contains a
+  # recognised one, and also look for secrets with no provider format, such as
+  # private keys and connection strings.
+  dynamic "security_and_analysis" {
+    for_each = each.value.secret_scanning ? [1] : []
+
+    content {
+      secret_scanning {
+        status = "enabled"
+      }
+      secret_scanning_push_protection {
+        status = "enabled"
+      }
+      secret_scanning_non_provider_patterns {
+        status = "enabled"
+      }
+    }
+  }
+
   lifecycle {
     # Removing a block from this file must never delete a repository.
     prevent_destroy = true
