@@ -44,3 +44,29 @@ resource "github_repository_ruleset" "main" {
     }
   }
 }
+
+# A release is its tag: the release workflow attests artefacts against the
+# tagged commit, so a tag that moves or disappears leaves them unverifiable.
+resource "github_repository_ruleset" "release_tags" {
+  for_each = github_repository.this
+
+  name        = "release tags"
+  repository  = each.value.name
+  target      = "tag"
+  enforcement = "active"
+
+  conditions {
+    ref_name {
+      include = ["refs/tags/v*"]
+      exclude = []
+    }
+  }
+
+  # No bypass, unlike the branch ruleset: nobody has a routine reason to move
+  # a published version. Creating a tag stays open to anyone who can push.
+  rules {
+    deletion         = true
+    update           = true
+    non_fast_forward = true
+  }
+}
